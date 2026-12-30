@@ -1,0 +1,9 @@
+// node --test tests/
+import test from 'node:test'; import assert from 'node:assert/strict'
+import { tim, datTen, tenAnToan, crc32, goiZip } from '../web/nen.js'
+const gia = (dt, dem) => async (t, q) => { dem && dem.n++; return { size: Math.round(dt * t * t * (.02 + q / 100) ** 1.5) } }
+test('không bao giờ vượt mức đặt, và dùng gần hết phần được phép', async () => { for (const dt of [5e3, 2e5, 9e6, 4e7]) for (const d of [2e3, 2e5, 1e6]) { const r = await tim(gia(dt), d, 4000); assert.ok(r.blob.size <= d); assert.ok(r.quality === 95 || r.blob.size > d * .85, `${dt} ${d} ${r.blob.size}`) } })
+test('đủ chỗ thì không thu nhỏ ảnh', async () => assert.deepEqual([(await tim(gia(1e5), 2e5, 4000)).tiLe, (await tim(gia(1e5), 2e5, 4000)).quality], [1, 95]))
+test('không nén nổi thì báo lỗi chứ không chạy mãi', async () => { const dem = { n: 0 }; await assert.rejects(tim(async () => (dem.n++, { size: 9e9 }), 1000, 5000)); assert.ok(dem.n < 60) })
+test('tên tệp: trùng thì thêm số, bỏ ký tự cấm', () => { assert.deepEqual(datTen([{ name: 'a.png' }, { name: 'A.jpg' }, { name: 'b?.png' }], { keepNames: true, format: 'jpg' }), ['a.jpg', 'A-2.jpg', 'b.jpg']); assert.deepEqual(datTen([{ name: 'x' }, { name: 'y' }], { base: 'ảnh nhà', start: 9, digits: 3, format: 'webp' }), ['ảnh-nhà-009.webp', 'ảnh-nhà-010.webp']); assert.equal(tenAnToan('NUL'), 'NUL-anh') })
+test('zip đọc lại được', async () => { const e = s => new TextEncoder().encode(s); assert.equal(crc32(e('123456789')), 0xcbf43926); const b = Buffer.from(await goiZip([{ name: 'ảnh.jpg', data: e('abc') }, { name: 'b.jpg', data: e('') }]).arrayBuffer()); const c = b.readUInt32LE(b.length - 6); assert.equal(b.readUInt32LE(c), 0x02014b50); assert.equal(b.subarray(c + 46, c + 46 + b.readUInt16LE(c + 28)).toString(), 'ảnh.jpg'); assert.equal(b.readUInt32LE(c + 16), crc32(e('abc'))) })

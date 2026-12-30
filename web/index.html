@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>LUNA Image Tool — nén ảnh hàng loạt đúng số KB</title>
+  <meta name="description" content="Nén hàng loạt ảnh về đúng dung lượng bạn cần, ngay trong trình duyệt. Ảnh không rời khỏi máy. Mã nguồn mở, miễn phí.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%238b5cf6'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=4.0.0">
+</head>
+<body>
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div class="grid"></div>
+  <div class="noise"></div>
+
+  <main class="shell">
+    <header class="hero tilt-card">
+      <div class="spotlight"></div>
+      <div class="hero-copy depth-layer">
+        <span class="eyebrow">LUNA LOCAL CREATIVE SUITE</span>
+        <h1>LUNA IMAGE TOOL</h1>
+        <p>Nén hàng loạt ảnh về đúng số KB bạn cần, đổi tên theo thứ tự.</p>
+        <div class="chips">
+          <span>ẢNH KHÔNG RỜI KHỎI MÁY</span>
+          <span>GIỮ NGUYÊN ẢNH GỐC</span>
+          <span>MÃ NGUỒN MỞ</span>
+          <span>v4.0.0</span>
+        </div>
+      </div>
+      <div class="orb depth-layer" aria-hidden="true"><div class="orb-core">L</div></div>
+    </header>
+
+    <section class="workflow" aria-label="Quy trình sử dụng">
+      <div class="step active"><b>01</b><span>Thêm ảnh</span></div><i></i>
+      <div class="step" id="s2"><b>02</b><span>Thiết lập</span></div><i></i>
+      <div class="step" id="s3"><b>03</b><span>Xử lý</span></div>
+    </section>
+
+    <section class="layout">
+      <div class="card tilt-card">
+        <div class="spotlight"></div>
+        <div class="card-content depth-layer">
+          <div class="card-head">
+            <div><small>NGUỒN ẢNH</small><h2>Thêm ảnh cần xử lý</h2></div>
+            <span class="dem"><button id="clear" type="button" class="xoa" hidden>Xoá hết</button><span id="count" class="count">0 ảnh</span></span>
+          </div>
+          <div id="drop" class="drop">
+            <div class="drop-icon">✦</div>
+            <h3>Kéo thả ảnh hoặc thư mục vào đây</h3>
+            <p>JPG, PNG, WEBP, BMP, GIF, TIFF. Dán bằng Ctrl+V cũng được.</p>
+            <div class="actions">
+              <button id="addFiles" type="button" class="btn primary button-3d"><span>+ Chọn ảnh</span></button>
+              <button id="addFolder" type="button" class="btn button-3d"><span>+ Chọn thư mục</span></button>
+            </div>
+          </div>
+          <input id="pickFiles" type="file" accept="image/*" multiple hidden><input id="pickFolder" type="file" webkitdirectory hidden>
+          <div id="list" class="file-list"></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card tilt-card">
+          <div class="spotlight"></div>
+          <div class="card-content depth-layer">
+            <small>THIẾT LẬP XỬ LÝ</small>
+            <h2>Nén và đổi tên</h2>
+            <label>Tên chung<input id="base" value="anh-san-pham" autocomplete="off"></label>
+            <div class="row">
+              <label>Bắt đầu từ<input id="start" type="number" value="1" min="0"></label>
+              <label>Số chữ số<input id="digits" type="number" value="3" min="1" max="6"></label>
+            </div>
+            <label class="tich"><input id="keep" type="checkbox"> Giữ tên cũ của ảnh</label>
+            <div class="row">
+              <label>Dung lượng tối đa<div class="unit"><input id="target" type="number" value="200" min="1"><span>KB</span></div></label>
+              <label>Kiểu ảnh<select id="format"><option value="jpg">JPG</option><option value="webp">WebP (giữ nền trong)</option></select></label>
+            </div>
+            <label>Cạnh dài tối đa (0 là giữ nguyên)<div class="unit"><input id="side" type="number" value="0" min="0"><span>px</span></div></label>
+            <label class="tich"><input id="exact" type="checkbox"> Bắt buộc đúng chính xác số KB (chỉ JPG)</label>
+            <p id="hint" class="hint"></p>
+          </div>
+        </div>
+
+        <div class="card tilt-card">
+          <div class="spotlight"></div>
+          <div class="card-content depth-layer">
+            <small>XUẤT ẢNH</small>
+            <h2>Lưu kết quả</h2>
+            <div class="path chi-may">
+              <input id="output" placeholder="Chọn hoặc dán đường dẫn thư mục lưu" autocomplete="off">
+              <button id="chooseOutput" type="button" class="button-3d compact"><span>Chọn</span></button>
+            </div>
+            <p class="path-hint chi-may">Bạn cũng có thể dán trực tiếp đường dẫn thư mục vào ô trên.</p>
+            <p class="path-hint chi-web">Xử lý ngay trong trình duyệt. Xong thì bấm "Tải về".</p>
+            <button id="run" type="button" class="btn run button-3d"><span>BẮT ĐẦU XỬ LÝ</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-card tilt-card">
+      <div class="spotlight"></div>
+      <div class="status-main depth-layer">
+        <div class="status-row"><span id="status" aria-live="polite">Đang mở...</span><span class="verify"><b id="exactCount">0</b> ảnh xong <em id="saved"></em></span><b id="percent">0%</b></div>
+        <div class="bar"><div id="bar"></div></div>
+      </div>
+      <button id="save" type="button" class="btn primary button-3d depth-layer" hidden><span>Tải về</span></button>
+      <button id="openOutput" type="button" class="chi-may btn ghost button-3d depth-layer"><span>Mở thư mục</span></button>
+    </section>
+    <div id="errors" class="errors" role="alert" hidden></div>
+
+    <footer>Phần mềm được phát triển bởi <strong>NQP</strong> · <a href="https://github.com/lumosaistudio3570-dev/luna-image-tool">Mã nguồn mở, giấy phép MIT</a></footer>
+  </main>
+  <script type="module" src="app.js?v=4.0.0"></script>
+</body>
+</html>

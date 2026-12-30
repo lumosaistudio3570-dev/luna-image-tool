@@ -1,0 +1,9 @@
+LUNA IMAGE TOOL 4.0
+
+1. Giải nén toàn bộ thư mục.
+2. Mở MO_LUNA.bat. Lần đầu máy cần Internet để tải Flask và Pillow.
+3. Kéo ảnh hoặc cả thư mục vào khung, nhập số KB tối đa, chọn nơi lưu, bấm BẮT ĐẦU XỬ LÝ.
+4. Đóng cửa sổ đen để thoát.
+
+Ảnh gốc không bị sửa. Tệp trùng tên không bị ghi đè.
+Không muốn cài: dùng bản trình duyệt tại https://lumosaistudio3570-dev.github.io/luna-image-tool/
