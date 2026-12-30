@@ -59,4 +59,4 @@ Batch-compress images to a size limit in KB, right in your browser or as a small
 
 ## Giấy phép
 
-MIT. Tác giả gốc: NQP. Bản 4.0 được sửa cùng Claude trong phim hoạt hình [LUNA Genesis](https://luna-ai-market.luna-ai-market.workers.dev/), ngày 15.
+MIT. Tác giả gốc: NQP. Bản 4.0 được sửa cùng Claude trong phim hoạt hình [LUNA Genesis](https://luna-ai-market.luna-ai-market.workers.dev/).
