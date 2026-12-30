@@ -18,7 +18,9 @@ Nén hàng loạt ảnh về đúng số KB bạn cần, đổi tên theo thứ 
 
 **Trình duyệt:** mở đường dẫn ở trên, dùng được cả trên điện thoại. Kiểu ảnh đọc được tuỳ trình duyệt (TIFF thường không được).
 
-**Windows:** tải mã nguồn về, mở `MO_LUNA.bat`. Lần đầu cần Internet để tải Flask và Pillow. Bản này đọc được nhiều kiểu ảnh hơn, lưu thẳng vào thư mục và kèm báo cáo CSV.
+**Windows:** [tải tệp ZIP ở trang LUNA](https://luna-ai-market.luna-ai-market.workers.dev/product/luna-image-tool), giải nén rồi mở `LUNA_Image_Tool.exe`. Không cần cài đặt, Python hay Internet. Bản này đọc được nhiều kiểu ảnh hơn, lưu thẳng vào thư mục và kèm báo cáo CSV. Tệp chưa có chữ ký số nên Windows có thể cảnh báo.
+
+**Chạy từ mã nguồn:** mở `MO_LUNA.bat` (lần đầu cần Internet để tải Flask và Pillow), hoặc:
 
 ```bash
 pip install -r requirements.txt
@@ -44,7 +46,13 @@ Khi phải nén rất mạnh, bản mới thu nhỏ ảnh thay vì ép chất l�
 
 - Ảnh động chỉ lấy khung đầu tiên.
 - Chưa đọc HEIC của iPhone trên Windows.
-- Chưa có tệp `.exe` cho bản 4.0.
+
+## Đóng gói tệp .exe
+
+```bash
+pip install -r requirements.txt pyinstaller
+python dong_goi.py
+```
 
 ## Kiểm thử
 

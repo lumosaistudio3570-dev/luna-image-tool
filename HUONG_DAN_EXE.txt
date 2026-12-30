@@ -1,0 +1,18 @@
+LUNA IMAGE TOOL 4.0 (WINDOWS 64-BIT)
+
+1. Giải nén toàn bộ tệp ZIP. Không chạy trực tiếp trong ZIP.
+2. Mở LUNA_Image_Tool.exe. Giao diện hiện trong trình duyệt. Không cần cài đặt, Python hay Internet.
+3. Kéo ảnh hoặc cả thư mục vào khung, nhập số KB tối đa, chọn nơi lưu, bấm BẮT ĐẦU XỬ LÝ.
+4. Giữ cửa sổ đen mở khi sử dụng. Đóng cửa sổ đó để thoát.
+
+Ảnh gốc không bị sửa. Tệp trùng tên không bị ghi đè. Ảnh không rời khỏi máy.
+Phần mềm chưa có chữ ký số nên Windows có thể hiện cảnh báo. Hãy so mã SHA-256 ở trang tải.
+Muốn gỡ bỏ: xoá thư mục đã giải nén.
+
+Mã nguồn (giấy phép MIT): https://github.com/lumosaistudio3570-dev/luna-image-tool
+
+ENGLISH
+1. Extract the whole ZIP. 2. Open LUNA_Image_Tool.exe; the interface opens in your browser and images are processed on your PC.
+3. Keep the black window open while working; close it to quit. To remove the app, delete this folder.
+
+Phần mềm được phát triển bởi NQP.

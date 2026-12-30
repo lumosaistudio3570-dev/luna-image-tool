@@ -70,8 +70,11 @@ def native_dialog(mode: str):
     with dialog_lock:
         try:
             return powershell_dialog(mode)
-        except Exception:
-            return tkinter_dialog(mode)
+        except Exception as loi_goc:
+            try:
+                return tkinter_dialog(mode)
+            except ImportError:                      # bản .exe không kèm tkinter: báo lỗi thật chứ không báo thiếu tkinter
+                raise loi_goc from None
 
 
 # ---------------- Danh sách ảnh
@@ -298,6 +301,26 @@ def open_output():
     return jsonify({'ok': False, 'error': 'Chưa có thư mục để mở'}), 404
 
 
+def xoa_tam() -> None:
+    if _tam:
+        shutil.rmtree(_tam, ignore_errors=True)
+
+
+def xoa_tam_khi_dong_cua_so() -> None:
+    """Bấm X trên cửa sổ đen thì Windows tắt thẳng, atexit không kịp chạy. Phải tự dọn bản chép của ảnh kéo thả."""
+    if os.name != 'nt':
+        return
+    import ctypes
+    @ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)
+    def khi_dong(su_kien):
+        if su_kien in (2, 5, 6):                     # đóng cửa sổ, đăng xuất, tắt máy
+            huy.set()
+            xoa_tam()
+        return 0
+    xoa_tam_khi_dong_cua_so.giu = khi_dong           # giữ tham chiếu, mất là Windows gọi vào chỗ trống
+    ctypes.windll.kernel32.SetConsoleCtrlHandler(khi_dong, 1)
+
+
 def find_free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(('127.0.0.1', 0))
@@ -320,7 +343,8 @@ if __name__ == '__main__':
     for stream in (sys.stdout, sys.stderr):
         if stream is not None:
             stream.reconfigure(encoding='utf-8', errors='replace')
-    atexit.register(lambda: _tam and shutil.rmtree(_tam, ignore_errors=True))
+    atexit.register(xoa_tam)
+    xoa_tam_khi_dong_cua_so()
     port = int(os.environ.get('LUNA_PORT') or find_free_port())
     url = f'http://127.0.0.1:{port}/'
     if not os.environ.get('LUNA_KHONG_MO'):
